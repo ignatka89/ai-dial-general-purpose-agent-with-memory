@@ -39,6 +39,8 @@ services:
     ports:
       - "8080:8080"
     image: epam/ai-dial-core:development
+    extra_hosts:
+      - "host.docker.internal:172.30.0.1"
     environment:
       'AIDIAL_SETTINGS': '/opt/settings/settings.json'
       'JAVA_OPTS': '-Dgflog.config=/opt/settings/gflog.xml'
@@ -82,3 +84,10 @@ services:
     restart: unless-stopped
     mem_limit: 512M
     cpus: 0.5
+
+networks:
+  default:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
